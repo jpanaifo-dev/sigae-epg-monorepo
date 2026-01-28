@@ -1,8 +1,7 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import { cva } from "class-variance-authority"
+import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "../../lib/utils"
-// Utilizing @repo/types example
 import type { ButtonProps as SharedButtonProps } from "@repo/types"
 
 const buttonVariants = cva(
@@ -34,18 +33,11 @@ const buttonVariants = cva(
     }
 )
 
-// Extending the standard button props with our shared interface logic if needed, 
-// or just implementing a Shadcn button. Here we implement Shadcn standard:
 export interface ButtonProps
     extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    // We can also extend or use SharedButtonProps if we want to enforce specific types from @repo/types
-    Partial<Pick<SharedButtonProps, 'variant'>> {
+    VariantProps<typeof buttonVariants> {
     asChild?: boolean
-    // variant is already in cva, but we can map it if we really want strict typing from repo/types
 }
-// Note: Shadcn `variant` prop usually matches cva variants. 
-// @repo/types `variant` was 'primary' | 'secondary' | 'danger'. 
-// We will stick to Shadcn variants for this implementation to fetch styles correctly.
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ({ className, variant, size, asChild = false, ...props }, ref) => {
