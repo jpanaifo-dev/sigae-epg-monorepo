@@ -9,15 +9,16 @@
         "lint": "next lint"
     },
     "dependencies": {
+        "@repo/lib": "workspace:*",
+        "@repo/types": "workspace:*",
+        "@repo/ui": "workspace:*",
         "next": "latest",
         "react": "^18",
-        "react-dom": "^18",
-        "@repo/ui": "workspace:*",
-        "@repo/lib": "workspace:*",
-        "@repo/types": "workspace:*"
+        "react-dom": "^18"
     },
     "devDependencies": {
         "@repo/tsconfig": "workspace:*",
+        "@tailwindcss/postcss": "^4.1.18",
         "@types/node": "^20",
         "@types/react": "^18",
         "@types/react-dom": "^18",
